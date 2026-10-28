@@ -1,19 +1,28 @@
 name: preserve.lib.unb.ca
 
 on:
-  pull_request:
   push:
+    branches: [prod]
+  pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   deploy:
-    uses: unb-libraries/dockworker/.github/workflows/build-push-deploy-notify.yaml@6.x
+    uses: unb-libraries/github-workflows/.github/workflows/build-push-deploy-notify.yaml@1.x
     with:
       branch-env-map: '{"dev":"dev","prod":"prod"}'
       deploy-branches: '["prod"]'
       image-name: 'ghcr.io/unb-libraries/preserve.lib.unb.ca'
       k8s-deployment-name: 'preserve-lib-unb-ca'
       platforms: 'linux/amd64'
+      check-logs: true
+      log-check-profile: 'generic'
+      # Access-log URLs for the npm package @unicorn-fail/drupal-bootstrap-styles.
+      log-check-exceptions: '@unicorn-fail/'
     secrets:
       KUBE_CONFIG: ${{ secrets.KUBE_CONFIG_DATA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
