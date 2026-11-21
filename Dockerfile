@@ -23,6 +23,7 @@ LABEL ca.unb.lib.generator="pywb" \
       org.opencontainers.image.title="preserve.lib.unb.ca" \
       org.opencontainers.image.description="preserve.lib.unb.ca serves and archives legacy websites that have been created or hosted by UNB Libraries." \
       org.opencontainers.image.vendor="University of New Brunswick Libraries" \
+      org.opencontainers.image.authors="UNB Libraries <libsupport@unb.ca>" \
       org.opencontainers.image.url="https://preserve.lib.unb.ca" \
       org.opencontainers.image.source="https://github.com/unb-libraries/preserve.lib.unb.ca" \
       org.opencontainers.image.revision="$VCS_REF" \
