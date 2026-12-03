@@ -13,6 +13,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 COPY build/scripts /scripts
 
+# Bake in the current site header and footer; run.sh and cron refresh them at runtime.
+RUN /scripts/sync-header.sh
+
 RUN echo '*/15 * * * * root /scripts/sync-header.sh' > /etc/cron.d/header
 
 # Metadata

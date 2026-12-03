@@ -1,241 +1,64 @@
+{#-
+  UNB Libraries site wrapper, top half. Pairs with lib-foot.html.
+
+  The header markup is unb_lib_theme's own templates/includes/header.html.twig, synced from the
+  theme repository by /scripts/sync-header.sh. Styles and scripts are lib.unb.ca's, linked
+  directly; only unaggregated paths are used, since Drupal's aggregate names change.
+-#}
+{#- Values the theme's header expects from Drupal. -#}
+{%- macro _add_class(classes) -%}
+  class="{{ classes|join(' ') if classes is not string else classes }}"
+{%- endmacro -%}
+{%- set attributes = {'addClass': _add_class} -%}
+{%- set banner_classes = ['container', 'collapse', 'show'] -%}
+{%- set banner_image = 'https://lib.unb.ca/themes/contrib/unb_lib_theme/img/banner/1400x240_3.jpg' -%}
 <!DOCTYPE html>
-<html lang="en" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# ">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
-<noscript><style>form.antibot * :not(.antibot-message) { display: none !important; }</style>
-</noscript><script>
-    var _gaq = _gaq || [];
-    var pluginUrl =
-    '//www.google-analytics.com/plugins/ga/inpage_linkid.js';
-    //_gaq.push(['_require', 'inpage_linkid', pluginUrl]);
-    _gaq.push(['_setAccount', 'UA-21618608-7']);
-    _gaq.push(['_trackPageview']);
-
-    (function() {
-    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-    })();
-</script>
-<meta name="geo.position" content="45.946153; -66.643089" />
-<meta name="geo.region" content="CA-NB" />
-<meta name="geo.placename" content="Fredericton" />
-<meta http-equiv="content-language" content="en" />
-<meta property="og:longitude" content="-66.643089" />
-<meta property="og:latitude" content="45.946153" />
-<meta property="og:street_address" content="5 Macaulay Ln" />
-<meta property="og:locality" content="Fredericton" />
-<meta property="og:region" content="New Brunswick" />
-<meta property="og:postal_code" content="E3B 5H5" />
-<meta property="og:country_name" content="Canada" />
-<meta property="og:locale" content="en_CA" />
-<meta name="MobileOptimized" content="width" />
-<meta name="HandheldFriendly" content="true" />
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-<meta http-equiv="x-ua-compatible" content="ie=edge" />
-<style>.#back-top { }#back-top { right:40px; }#back-top span#button { background-color: #000000;} #back-top span#button:hover {opacity:1;filter:alpha(opacity = 1);background-color: #990000;}</style>
-<link rel="shortcut icon" href="https://lib.unb.ca/themes/custom/lib_unb_ca/favicon.ico" type="image/vnd.microsoft.icon" />
-
-    <meta class="swiftype" name="domain-identifier" data-type="integer" content="2" />
-        <link rel="apple-touch-icon" sizes="180x180" href="https://lib.unb.ca/themes/custom/lib_unb_ca/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="https://lib.unb.ca/themes/custom/lib_unb_ca/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="https://lib.unb.ca/themes/custom/lib_unb_ca/favicon-16x16.png">
-    <link rel="mask-icon" href="https://lib.unb.ca/themes/custom/lib_unb_ca/safari-pinned-tab.svg" color="#900000">
-    <meta name="msapplication-config" content="https://lib.unb.ca/themes/custom/lib_unb_ca/browserconfig.xml">
-    <meta name="msapplication-TileColor" content="#2b5797">
-    <meta name="theme-color" content="#ffffff">
-        <title>Project Preservation | UNB Libraries</title>
-    <link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/ajax-progress.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/align.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/autocomplete-loading.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/fieldgroup.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/container-inline.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/clearfix.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/details.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/hidden.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/item-list.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/js.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/nowrap.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/position-container.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/progress.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/reset-appearance.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/resize.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/sticky-header.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/system-status-counter.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/system-status-report-counters.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/system-status-report-general-info.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/tabledrag.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/tablesort.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/system/css/components/tree-child.module.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/fontawesome.min.css" />
-<link rel="stylesheet" media="all" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/solid.min.css" />
-<link rel="stylesheet" media="all" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/brands.min.css" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/core/modules/layout_discovery/layouts/onecol/onecol.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/modules/contrib/paragraphs/css/paragraphs.unpublished.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/modules/contrib/scroll_back_to_top/css/scroll_to_top.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/user.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/progress.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/node.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/affix.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/book.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/contextual.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/feed-icon.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/field.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/header.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/help.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/icons.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/image-button.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/item-list.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/list-group.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/page.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/search-form.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/shortcut.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/sidebar.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/site-footer.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/skip-link.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/table.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/tabledrag.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/tableselect.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/tablesort-indicator.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/ui.widget.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/tabs.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/toolbar.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/vertical-tabs.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/views.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/ui-dialog.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/img-fluid.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/components/breadcrumb.css?qzdidt" />
-<link rel="stylesheet" media="print" href="https://lib.unb.ca/themes/contrib/bootstrap_barrio/css/print.css?qzdidt" />
-<link rel="stylesheet" media="all" href="https://lib.unb.ca/themes/custom/lib_unb_ca/dist/css/style.css?qzdidt" />
-<style type="text/css">
-.breadcrumb a[href="https://lib.unb.ca/"] {
-  display: inline-block;
-  position: relative;
-  right: 9999px;
-  width: 1rem;
-}
-
-.breadcrumb a[href="https://lib.unb.ca/"]:after {
-  font-family: "Font Awesome 5 Free";
-  content: "\f015";
-  font-size: 0.85rem;
-  font-weight: 900;
-  height: 100%;
-  position: absolute;
-  right: -9999px;
-  top: 0;
-}
-</style>
-<!--[if lte IE 8]>
-<script src="https://lib.unb.ca/core/assets/vendor/html5shiv/html5shiv.min.js?v=3.7.3"></script>
-<![endif]-->
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MLLQVLSF');</script>
+    <!-- End Google Tag Manager -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Project Preservation | UNB Libraries</title>
+    <link rel="icon" href="https://lib.unb.ca/themes/custom/lib_unb_ca/favicon.ico" type="image/vnd.microsoft.icon" />
+    <link rel="icon" type="image/png" sizes="32x32" href="https://lib.unb.ca/themes/custom/lib_unb_ca/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="https://lib.unb.ca/themes/custom/lib_unb_ca/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://lib.unb.ca/themes/custom/lib_unb_ca/apple-touch-icon.png" />
+    {#- Font Awesome 6, as lib.unb.ca uses; it also accepts the header's v5 class names. #}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://lib.unb.ca/themes/custom/lib_unb_ca/dist/css/style.css" />
+    <link rel="stylesheet" media="print" href="https://lib.unb.ca/themes/custom/lib_unb_ca/dist/css/print.css" />
+    <style>
+      /* A home icon for the breadcrumb's "Home" link, as on lib.unb.ca. */
+      .breadcrumb a[href="https://lib.unb.ca/"] { display: inline-block; position: relative; right: 9999px; width: 1rem; }
+      .breadcrumb a[href="https://lib.unb.ca/"]:after {
+        font-family: "Font Awesome 6 Free"; content: "\f015"; font-size: 0.85rem; font-weight: 900;
+        height: 100%; position: absolute; right: -9999px; top: 0;
+      }
+    </style>
   </head>
   <body class="layout-no-sidebars">
-  <div id="skiptocontent">
-    <a href="#main">
-      Skip to main content
-    </a>
-  </div>
-    
-      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
-<header id="header" class="header" aria-label="Site header">
-    
-    <div id="emergency-banner"><div class="container" data-alerts-container></div></div>
-    <div id="navbar-top" class="d-none d-lg-block py-3">
-        <div class="container">
-            <nav class="d-flex">
-                <ul class="nav">
-                    <li><a class="nav-link" href="https://unb.ca">UNB</a></li>
-                    <li><a class="nav-link" href="https://lib.unb.ca/help/ask-us"><i class="fas fa-question-circle" aria-hidden="true">&nbsp;</i>Ask Us</a></li>
-                    <li><a class="nav-link" href="https://lib.unb.ca/services/your-comments-and-suggestions"><i class="fas fa-comments" aria-hidden="true">&nbsp;</i>Feedback</a></li>
-                    <li><a class="nav-link" href="https://lib.unb.ca/search"><i class="fas fa-search" aria-hidden="true">&nbsp;</i>Search</a></li>
-                </ul>
-                                    <ul class="nav ml-auto">
-                                            </ul>
-                            </nav>
-        </div>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MLLQVLSF"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="skiptocontent">
+      <a href="#main-content">Skip to main content</a>
     </div>
-    <nav id="navbar-main" class="navbar navbar-expand-lg px-0">
-        <div class="container">
-            <div id="navbar-main-content" class="d-flex flex-column flex-lg-row w-100">
-                <div class="align-self-stretch branding mr-lg-3 text-center text-lg-left">
-                    <a class="d-inline-block" href="https://lib.unb.ca">
-                        <img alt="UNB Libraries" class="img-fluid unblib-logo" src="https://lib.unb.ca/themes/contrib/unb_lib_theme/img/unb-libraries-red-black.png" />
-                        <img alt="UNB Libraries" class="img-fluid unblib-logo-affix" src="https://lib.unb.ca/themes/contrib/unb_lib_theme/img/unb-libraries-white.png" />
-                    </a>
-                </div>
-                <div id="nav-btn" class="d-flex d-lg-none py-2">
-                    <ul class="container nav nav-pills">
-                        <li class="nav-item flex-fill text-center">
-                            <button id="btn-menu" class="btn btn-red" type="button" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">Menu</button>
-                        </li>
-                        <li class="nav-item flex-fill text-center">
-                                                            <button id="btn-hours" class="btn btn-red" aria-controls="banner" aria-expanded="false" data-target="#banner" data-toggle="collapse" aria-label="Toggle Hours">Hours <span class="fas fa-clock"></span></button>
-                                                    </li>
-                        <li class="nav-item flex-fill text-center">
-                            <a id="btn-askus" class="btn btn-red" href="https://lib.unb.ca/help/ask-us">AskUs <span class="fas fa-comments"></span></a>
-                        </li>
-                    </ul>
-                </div>
-{% include [ 'navbar.html.twig', 'navbar-default.html.twig' ] %}
-            </div>
-        </div>
-    </nav>
-            <div  class="container collapse show" id="banner">
-            <div id="banner-image" style="background-image: url(https://lib.unb.ca/themes/custom/lib_unb_ca/img/banner/not-drupal/Banner-Sept2019-1.jpeg)">
-                
-                <div class="col-xs-12 col-md-6 col-lg-5 col-xl-4 offset-md-6 offset-lg-7 offset-xl-8" id="banner-hours">
-                    <table>
-                        <caption>
-                            <span class="sr-only">Library hours for</span><span class="current-date"></span>
-                        </caption>
-                        <tr>
-                            <th scope="row"><a href="https://lib.unb.ca/about/harriet-irving-library">Harriet Irving</a></th>
-                            <td class="ch-nd ch-live ch-live-co ch-live-nsdo ch-live-am" data-ch-id="hil" data-ch-days="0"
-                                data-ch-format-time="h:mma" data-ch-format-date="dd">Unavailable</td>
-                        </tr>
-                        <tr>
-                            <th scope="row"><a href="https://lib.unb.ca/about/science-forestry-library">Science &amp; Forestry</a></th>
-                            <td class="ch-nd ch-live ch-live-co ch-live-nsdo ch-live-am" data-ch-id="sfl" data-ch-days="0"
-                                data-ch-format-time="h:mma" data-ch-format-date="dd">Unavailable</td>
-                        </tr>
-                        <tr>
-                            <th scope="row"><a href="https://lib.unb.ca/about/engineering-computer-science-library">Engineering &amp; CS</a></th>
-                            <td class="ch-nd ch-live ch-live-co ch-live-nsdo ch-live-am" data-ch-id="ecsl" data-ch-days="0"
-                                data-ch-format-time="h:mma" data-ch-format-date="dd">Unavailable</td>
-                        </tr>
-                        <tr>
-                            <th scope="row"><a href="https://lib.unb.ca/about/hans-w-klohn-commons">Saint John</a></th>
-                            <td class="ch-nd ch-live ch-live-co ch-live-nsdo ch-live-am" data-ch-id="hwkc" data-ch-days="0"
-                                data-ch-format-time="h:mma" data-ch-format-date="dd">Unavailable</td>
-                        </tr>
-                        <tr>
-                            <td colspan="2"><a href="https://lib.unb.ca/about/hours"><i class="fas fa-clock" aria-hidden="true"></i>&nbsp;Complete Hours</a></td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <div id="main" class="mt-2 container">
-<div id="block-breadcrumbs" class="block block-system block-system-breadcrumb-block">
-  
-    
-      <div class="content">
-  <nav role="navigation" aria-label="breadcrumb">
-    <ol class="breadcrumb">
-                  <li class="breadcrumb-item">
-          <a href="https://lib.unb.ca/">Home</a>
-        </li>
-                        <li class="breadcrumb-item active">
-          UNB Libraries Project Preservation
-        </li>
-              </ol>
-  </nav>
-    </div>
-  </div>
-        <div class="row row-offcanvas row-offcanvas-left clearfix">
-            <main class="main-content col order-first" id="content" role="main">
-                <section class="section">
-                  <a id="main-content" tabindex="-1"></a>
+    <div class="dialog-off-canvas-main-canvas">
+      <header id="header" class="header" aria-label="Site header">
+        {% include '@unb_lib_theme/includes/header.html.twig' ignore missing %}
+      </header>
+      <main class="my-2 container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="https://lib.unb.ca/">Home</a></li>
+            <li class="breadcrumb-item active">UNB Libraries Project Preservation</li>
+          </ol>
+        </nav>
+        <div id="main-content" tabindex="-1">
