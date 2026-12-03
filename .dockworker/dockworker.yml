@@ -46,7 +46,7 @@ dockworker:
         - PRESERVE
     image:
       name: ghcr.io/unb-libraries/preserve.lib.unb.ca
-      parent: python:3.9-slim
+      parent: python:3.14-slim
       repository: GitHub
       push-branches:
         - dev
