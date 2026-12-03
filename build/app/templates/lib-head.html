@@ -34,6 +34,9 @@
     <link rel="stylesheet" href="https://lib.unb.ca/themes/custom/lib_unb_ca/dist/css/style.css" />
     <link rel="stylesheet" media="print" href="https://lib.unb.ca/themes/custom/lib_unb_ca/dist/css/print.css" />
     <style>
+      /* The sticky header on scroll (lib_unb_ca's global.js adds .affix), from Bootstrap Barrio's
+         affix.css, which lib.unb.ca bundles into its aggregated CSS rather than style.css. */
+      .affix { position: fixed; width: 100%; top: 0; z-index: 1035; left: 0; }
       /* A home icon for the breadcrumb's "Home" link, as on lib.unb.ca. */
       .breadcrumb a[href="https://lib.unb.ca/"] { display: inline-block; position: relative; right: 9999px; width: 1rem; }
       .breadcrumb a[href="https://lib.unb.ca/"]:after {
